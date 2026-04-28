@@ -51,32 +51,4 @@ from . import load_csv, load_json, compare, human_text
 )
 def cli(previous, current, key, format, json, singular, plural, show_unchanged, extras):
     "Diff two CSV or JSON files"
-    dialect = {
-        "csv": "excel",
-        "tsv": "excel-tab",
-    }
-
-    if extras and json:
-        raise click.UsageError(
-            "Extra fields are not supported in JSON output mode",
-            ctx=click.get_current_context(),
-        )
-
-    def load(filename):
-        if format == "json":
-            return load_json(open(filename), key=key)
-        else:
-            return load_csv(
-                open(filename, newline=""), key=key, dialect=dialect.get(format)
-            )
-
-    previous_data = load(previous)
-    current_data = load(current)
-
-    diff = compare(previous_data, current_data, show_unchanged)
-    if json:
-        print(std_json.dumps(diff, indent=4))
-    else:
-        print(
-            human_text(diff, key, singular, plural, current=current_data, extras=extras)
-        )
+    pass
